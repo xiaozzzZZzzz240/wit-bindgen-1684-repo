@@ -1,0 +1,19 @@
+package mydefined:min;
+
+interface itf {
+    resource res0 {
+        constructor(name: string);
+        get-name: func() -> string;
+    }
+
+    f: func(a0: own<res0>, a1: own<res0>) -> own<res0>;
+}
+
+world provider {
+    export itf;
+}
+
+world consumer {
+    import itf;
+    export wasi:cli/run@0.2.0;
+}
